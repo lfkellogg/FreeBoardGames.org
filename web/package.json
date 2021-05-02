@@ -43,7 +43,9 @@
     "prereport:combined": "yarn run combine:reports",
     "report:combined": "nyc report --reporter lcov --report-dir coverage",
     "storybook": "cross-env NODE_PATH=src/ NODE_OPTIONS='--max-old-space-size=4096' start-storybook -p 6006",
-    "prepare": "cd .. && husky install web/.husky"
+    "prepare": "cd .. && husky install web/.husky",
+    "test:react-screenshot-test-local": "SCREENSHOT_MODE=local jest -c jest.screenshot.config.js",
+    "test:react-screenshot-test": "jest -c jest.screenshot.config.js"
   },
   "dependencies": {
     "@apollo/react-components": "^4.0.0",
@@ -100,6 +102,7 @@
     "npm-run-all": "^4.1.5",
     "path-to-regexp": "^6.2.0",
     "prop-types": "^15.6.0",
+    "puppeteer": "^9.0.0",
     "qrcode.react": "^1.0.0",
     "raw-loader": "^4.0.2",
     "react": "16.14.0",
@@ -109,6 +112,7 @@
     "react-is": "^16.8.0",
     "react-markdown": "^4.3.1",
     "react-redux": "^7.2.1",
+    "react-screenshot-test": "^2.2.3",
     "recompose": "^0.30.0",
     "redux": "^4.0.0",
     "responsive-loader": "^2.2.0",

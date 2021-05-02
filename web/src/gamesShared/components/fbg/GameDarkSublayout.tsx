@@ -42,18 +42,23 @@ const isJest = process.env.JEST_WORKER_ID !== undefined;
 export class GameDarkSublayoutInternal extends React.Component<IGameDarkSublayoutProps, IGameDarkSublayoutState> {
   constructor(props: IGameDarkSublayoutProps) {
     super(props);
-    this.state = { menuAnchorEl: null, prevBgColor: document.body.style.backgroundColor };
-    document.body.style.backgroundColor = 'black';
-    if (props.avoidOverscrollReload) {
-      document.body.style.overscrollBehavior = 'none';
+
+    if (typeof window !== 'undefined') {
+      this.state = { menuAnchorEl: null, prevBgColor: document.body.style.backgroundColor };
+      document.body.style.backgroundColor = 'black';
+      if (props.avoidOverscrollReload) {
+        document.body.style.overscrollBehavior = 'none';
+      }
     }
   }
 
   componentWillUnmount() {
-    if (this.props.avoidOverscrollReload) {
-      document.body.style.overscrollBehavior = 'auto';
+    if (typeof window !== 'undefined') {
+      if (this.props.avoidOverscrollReload) {
+        document.body.style.overscrollBehavior = 'auto';
+      }
+      document.body.style.backgroundColor = this.state.prevBgColor;
     }
-    document.body.style.backgroundColor = this.state.prevBgColor;
   }
 
   render() {
