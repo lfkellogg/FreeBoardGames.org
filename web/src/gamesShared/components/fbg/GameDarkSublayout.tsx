@@ -86,13 +86,17 @@ export class GameDarkSublayoutInternal extends React.Component<IGameDarkSublayou
     }
 
     return (
-      <>
+      <div style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+      }}>
         <div
           style={{
             display: 'flex',
+            width: '100%',
             maxWidth: this.props.allowWiderScreen ? '1000px' : '500px',
-            marginLeft: 'auto',
-            marginRight: 'auto',
           }}
         >
           <Link href="/">
@@ -108,18 +112,19 @@ export class GameDarkSublayoutInternal extends React.Component<IGameDarkSublayou
         </div>
         <div
           style={{
-            position: 'relative',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexGrow: 1,
             width: '100%',
             maxWidth: this.props.allowWiderScreen ? '1000px' : '500px',
             color: 'white',
-            top: 'calc(50vh - 49px)',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
           }}
         >
           {this.props.children}
         </div>
-      </>
+      </div>
     );
   }
 

@@ -35,6 +35,13 @@ export default class MyDocument extends Document {
         <body style={{ margin: 0 }}>
           <Main />
           <NextScript />
+          <style jsx global>{`
+            /* Other global styles such as 'html, body' etc... */
+
+            html, body, #__next, .bgio-client {
+              height: 100%;
+            }
+          `}</style>
         </body>
       </Html>
     );
