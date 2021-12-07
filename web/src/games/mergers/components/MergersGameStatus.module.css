@@ -62,11 +62,25 @@
   padding: 4px 6px;
 }
 
+.MobileOnly {
+  display: none;
+  /* visibility: hidden; */
+}
+
+.DesktopOnly {
+  display: inline-block;
+  /* visibility: visible; */
+}
+
 @media only screen and (min-width: 601px) {
   .RowHeader { max-width: 200px; }
 }
 
 @media only screen and (max-width: 600px) {
+  /* .MobileOnly { visibility: visible; }
+  .DesktopOnly { visibility: hidden; } */
+  .MobileOnly { display: inline-block; }
+  .DesktopOnly { display: none; }
   .AllPlayerStateTable { font-size: 18px; }
   .RowHeader { max-width: 88px; }
   .AllPlayerStateTable td { padding: 4px; }

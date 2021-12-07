@@ -66,18 +66,19 @@ export class MergersGameStatus extends React.Component<MergersGameStatusProps> {
         {this.forEachChainRender(this.renderChainHeader)}
         {/* Cash column header */}
         <th>
-          Cash,
+          Cash
           <br />
-          100s
+          <span className={css.MobileOnly}>100s</span>
         </th>
       </tr>
     );
   }
 
-  renderNumberCell(key: string, number: React.ReactNode, className: string = '') {
+  renderNumberCell(key: string, number: React.ReactNode | null, inHundreds: boolean = false, className: string = '') {
     return (
       <td id={key} key={key} className={`${css.NumberCell} ${className}`}>
         {number}
+        {inHundreds && number != null && number != '-' ? <span className={css.DesktopOnly}>00</span> : null}
       </td>
     );
   }
@@ -96,7 +97,7 @@ export class MergersGameStatus extends React.Component<MergersGameStatusProps> {
         {/* Player's stock count for each chain */}
         {this.forEachChainRender((chain) => this.renderNumberCell(`stock-${id}-${chain}`, player.stocks[chain]))}
         {/* Player's cash */}
-        {this.renderNumberCell(`cash-${id}`, player.money / 100)}
+        {this.renderNumberCell(`cash-${id}`, player.money / 100, true)}
       </tr>
     );
   }
@@ -108,10 +109,10 @@ export class MergersGameStatus extends React.Component<MergersGameStatusProps> {
         <td className={`${css.BorderTop} ${css.RowHeader}`}>Available</td>
         {/* Available stock count for each chain */}
         {this.forEachChainRender((chain) =>
-          this.renderNumberCell(`available-stock-${chain}`, this.props.availableStocks[chain], css.BorderTop),
+          this.renderNumberCell(`available-stock-${chain}`, this.props.availableStocks[chain], false, css.BorderTop),
         )}
         {/* Empty cell to continue border to edge of table */}
-        {this.renderNumberCell('available-empty', null, css.BorderTop)}
+        {this.renderNumberCell('available-empty', null, false, css.BorderTop)}
       </tr>
     );
   }
@@ -120,9 +121,13 @@ export class MergersGameStatus extends React.Component<MergersGameStatusProps> {
     return (
       <tr className={css.ShadedRow}>
         {/* Row header */}
-        <td className={css.RowHeader}>Price,100s</td>
+        <td className={css.RowHeader}>
+          Price<span className={css.MobileOnly}>,100s</span>
+        </td>
         {/* Price of stock for each chain */}
-        {this.forEachChainRender((chain) => this.renderNumberCell(`price-${chain}`, this.priceOfStockLabel(chain)))}
+        {this.forEachChainRender((chain) =>
+          this.renderNumberCell(`price-${chain}`, this.priceOfStockLabel(chain), true),
+        )}
         {/* Empty cell placeholder */}
         {this.renderNumberCell('price-empty', null)}
       </tr>
