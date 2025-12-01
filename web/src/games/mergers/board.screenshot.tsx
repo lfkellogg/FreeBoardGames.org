@@ -6,6 +6,7 @@ import { GameMode } from '../../gamesShared/definitions/mode';
 import { Board } from './board';
 import { Client } from 'boardgame.io/client';
 import { MergersGame } from './game';
+import MyDocument from 'pages/_document';
 
 const client = Client({
   game: MergersGame,
@@ -18,20 +19,22 @@ const state0 = client.store.getState();
 class TestBoard extends Board {
   render() {
     return (
-      <Board
-        {...{
-          ...this.props,
-          gameArgs: {
-            gameCode: 'mergers',
-            mode: GameMode.OnlineFriend,
-            players: [
-              { playerID: 0, name: 'player0', roomID: '' },
-              { playerID: 1, name: 'player1', roomID: '' },
-              { playerID: 2, name: 'player2', roomID: '' },
-            ],
-          },
-        }}
-      />
+      <MyDocument>
+        <Board
+          {...{
+            ...this.props,
+            gameArgs: {
+              gameCode: 'mergers',
+              mode: GameMode.OnlineFriend,
+              players: [
+                { playerID: 0, name: 'player0', roomID: '' },
+                { playerID: 1, name: 'player1', roomID: '' },
+                { playerID: 2, name: 'player2', roomID: '' },
+              ],
+            },
+          }}
+        />
+      </MyDocument>
     );
   }
 }
